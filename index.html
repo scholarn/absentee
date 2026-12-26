@@ -22,7 +22,6 @@
       overflow-x: hidden;
     }
 
-    /* Responsive sheet scaling for mobile/tablet while preserving A4 Landscape geometry */
     .sheet-viewport {
       width: 100%;
       display: flex;
@@ -70,7 +69,6 @@
       word-break: break-word;
     }
 
-    /* Header cells proportioned to match the reference sheet */
     .bill-table th {
       font-weight: 700;
       font-size: 10.5px;
@@ -84,35 +82,29 @@
       min-height: 46px;
     }
 
+    /* Uniform font size & spacing for all 5 sub-headers */
     .bill-table thead tr:nth-child(2) th {
       height: 34px;
       vertical-align: middle;
-      font-size: 8.2px;
-      line-height: 1.12;
-      padding: 3px 2px;
+      font-size: 6.6px;
+      letter-spacing: -0.35px;
+      line-height: 1.15;
+      padding: 3px 1px;
     }
 
-    /* Keep NPS/GPF/UAN sub-header strictly on one line */
     .bill-table thead tr:nth-child(2) th.nps-sub-header {
       white-space: nowrap;
       overflow-wrap: normal;
       word-break: normal;
-      font-size: 6.7px;
       letter-spacing: -0.45px;
-      padding: 3px 1px;
     }
 
-    /* Keep RECOVERY intact without dropping 'y' */
     .bill-table thead tr:nth-child(2) th.recovery-sub-header {
       white-space: nowrap;
       overflow-wrap: normal;
       word-break: normal;
-      font-size: 6.5px;
-      letter-spacing: -0.35px;
-      padding: 3px 1px;
     }
 
-    /* Data cells with uniform vertical middle alignment */
     .bill-table td {
       font-size: 10.5px;
       line-height: 1.24;
@@ -128,39 +120,34 @@
       opacity: 0.65;
     }
 
-    /* Wrapper ensures editable content sits at the exact vertical middle of the cell */
-    .cell-mid-wrap {
+    /* Flex wrapper keeps textarea vertically centered on the exact same middle line as serial/computed values */
+    .cell-center-wrap {
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 100%;
       min-height: 50px;
-      height: 100%;
+      width: 100%;
     }
 
-    /* Auto-sizing textarea that stays vertically centered inside .cell-mid-wrap */
     .editable-cell {
       display: block;
       width: 100%;
-      min-height: 1.24em;
-      height: auto;
       border: none;
       background: transparent;
       font-family: inherit;
       font-size: 10.5px;
       line-height: 1.24;
       color: inherit;
-      text-align: center;
       outline: none;
       padding: 2px 3px;
       border-radius: 2px;
       resize: none;
       overflow: hidden;
+      text-align: center;
       overflow-wrap: anywhere;
       word-break: break-word;
       white-space: pre-wrap;
       box-sizing: border-box;
-      margin: 0;
     }
 
     .editable-cell:focus {
@@ -265,39 +252,74 @@
   </style>
 </head>
 <body>
-  <!-- Responsive Control Panel (Hidden on Print) -->
+  <!-- Control Panel (Hidden on Print) -->
   <header class="no-print sticky top-0 z-30 bg-slate-900 text-white shadow-lg border-b border-slate-700">
-    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-      <!-- Primary Inputs: Month, DA %, HRA %, Common Block & School -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:flex lg:flex-wrap items-center gap-2">
-        <label class="flex items-center justify-between sm:justify-start gap-1.5 bg-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-700 text-xs">
-          <span class="text-slate-300 shrink-0">माह:</span>
-          <input id="billingMonth" type="month" class="bg-transparent text-white font-medium focus:outline-none min-w-0 w-full sm:w-auto" />
-        </label>
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-3 flex flex-col gap-2.5">
+      <!-- Row 1: Title + Common Fields + Actions -->
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-lg bg-amber-500 text-slate-950 font-bold flex items-center justify-center text-sm shadow shrink-0">
+            P-2
+          </div>
+          <div>
+            <h1 class="text-sm sm:text-base font-bold tracking-tight leading-tight">वैशाली वेतन विपत्र (प्रपत्र-2)</h1>
+            <p class="text-[11px] text-slate-300">Smart Form • Auto DA/HRA/NPS • A4 Landscape</p>
+          </div>
+        </div>
 
-        <label class="flex items-center justify-between sm:justify-start gap-1.5 bg-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-700 text-xs">
-          <span class="text-slate-300 shrink-0">DA %:</span>
-          <input id="daRate" type="number" step="0.5" min="0" max="300" value="53" class="w-16 bg-slate-900 text-amber-300 font-semibold px-1.5 py-0.5 rounded border border-slate-600 text-right focus:outline-none" />
-        </label>
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:flex lg:flex-wrap items-center gap-2">
+          <label class="flex items-center gap-1.5 bg-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-700 text-xs">
+            <span class="text-slate-300 shrink-0">माह:</span>
+            <input id="billingMonth" type="month" class="bg-transparent text-white font-medium focus:outline-none min-w-0 w-full sm:w-auto" />
+          </label>
 
-        <label class="flex items-center justify-between sm:justify-start gap-1.5 bg-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-700 text-xs">
-          <span class="text-slate-300 shrink-0">HRA %:</span>
-          <input id="hraRate" type="number" step="0.5" min="0" max="100" value="4" class="w-16 bg-slate-900 text-sky-300 font-semibold px-1.5 py-0.5 rounded border border-slate-600 text-right focus:outline-none" />
-        </label>
+          <label class="flex items-center gap-1.5 bg-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-700 text-xs">
+            <span class="text-slate-300 shrink-0">DA %:</span>
+            <input id="daRate" type="number" step="0.5" min="0" max="300" value="53" class="w-16 bg-slate-900 text-amber-300 font-semibold px-1.5 py-0.5 rounded border border-slate-600 text-right focus:outline-none" />
+          </label>
 
-        <label class="flex items-center justify-between sm:justify-start gap-1.5 bg-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-700 text-xs">
-          <span class="text-slate-300 shrink-0">प्रखंड:</span>
-          <input id="commonBlock" type="text" placeholder="जैसे: हाजीपुर" class="w-28 sm:w-32 bg-slate-900 text-white uppercase font-medium px-2 py-0.5 rounded border border-slate-600 focus:outline-none" />
-        </label>
+          <label class="flex items-center gap-1.5 bg-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-700 text-xs">
+            <span class="text-slate-300 shrink-0">HRA %:</span>
+            <input id="hraRate" type="number" step="0.5" min="0" max="100" value="4" class="w-16 bg-slate-900 text-sky-300 font-semibold px-1.5 py-0.5 rounded border border-slate-600 text-right focus:outline-none" />
+          </label>
 
-        <label class="col-span-2 sm:col-span-2 lg:col-span-1 flex items-center justify-between sm:justify-start gap-1.5 bg-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-700 text-xs">
-          <span class="text-slate-300 shrink-0">विद्यालय:</span>
-          <input id="commonSchool" type="text" placeholder="विद्यालय का नाम (सभी के लिए)" class="w-full sm:w-48 bg-slate-900 text-white uppercase font-medium px-2 py-0.5 rounded border border-slate-600 focus:outline-none" />
-        </label>
+          <button id="printBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition shadow">
+            Print A4
+          </button>
+        </div>
       </div>
 
-      <!-- Action Buttons -->
-      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+      <!-- Row 2: Smart Form Inputs (Common Block/School + Teacher Type & Count) -->
+      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-700/80">
+        <label class="flex items-center gap-1.5 bg-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-700 text-xs flex-1 min-w-[150px] sm:flex-initial">
+          <span class="text-slate-300 shrink-0">प्रखंड:</span>
+          <input id="commonBlock" type="text" placeholder="सभी के लिए समान" class="bg-slate-900 text-white uppercase font-medium px-2 py-0.5 rounded border border-slate-600 focus:outline-none w-full sm:w-32" />
+        </label>
+
+        <label class="flex items-center gap-1.5 bg-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-700 text-xs flex-1 min-w-[180px] sm:flex-initial">
+          <span class="text-slate-300 shrink-0">विद्यालय:</span>
+          <input id="commonSchool" type="text" placeholder="सभी के लिए समान" class="bg-slate-900 text-white uppercase font-medium px-2 py-0.5 rounded border border-slate-600 focus:outline-none w-full sm:w-44" />
+        </label>
+
+        <label class="flex items-center gap-1.5 bg-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-700 text-xs">
+          <span class="text-slate-300 shrink-0">प्रकार:</span>
+          <select id="shikshakPrakar" class="bg-slate-900 text-white font-medium px-1.5 py-0.5 rounded border border-slate-600 focus:outline-none">
+            <option value="नियमित शिक्षक">नियमित शिक्षक</option>
+            <option value="प्रधान शिक्षक">प्रधान शिक्षक</option>
+            <option value="विद्यालय अध्यापक">विद्यालय अध्यापक</option>
+            <option value="विशिष्ट शिक्षक">विशिष्ट शिक्षक</option>
+          </select>
+        </label>
+
+        <label class="flex items-center gap-1.5 bg-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-700 text-xs">
+          <span class="text-slate-300 shrink-0">संख्या:</span>
+          <input id="teacherCountInput" type="number" min="1" max="100" value="1" class="w-14 bg-slate-900 text-emerald-300 font-semibold px-1.5 py-0.5 rounded border border-slate-600 text-center focus:outline-none" />
+        </label>
+
+        <button id="addTeacherBtn" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white text-xs font-semibold transition shadow">
+          + जोड़ें
+        </button>
+
         <button id="exportJsonBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium transition">
           Backup
         </button>
@@ -307,40 +329,15 @@
           <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
         </label>
 
-        <button id="printBtn" type="button" class="flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition shadow">
-          Print A4
-        </button>
-
         <button id="clearAllBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-rose-700/90 hover:bg-rose-600 text-white text-xs font-medium transition">
           Clear
         </button>
       </div>
     </div>
 
-    <!-- Smart Form Row: Teacher Type + Count + Auto-Calc Toggles -->
+    <!-- Auto-Calc Toggles & Status Bar -->
     <div class="bg-slate-800/95 border-t border-slate-700/80">
       <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-200">
-        <!-- Quick Add Smart Form -->
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="text-amber-300 font-semibold">स्मार्ट फॉर्म:</span>
-          <label class="flex items-center gap-1.5 bg-slate-900 px-2 py-1 rounded-lg border border-slate-700">
-            <span class="text-slate-300 shrink-0">प्रकार:</span>
-            <select id="shikshakPrakar" class="bg-transparent text-white font-medium focus:outline-none">
-              <option value="नियमित शिक्षक" class="bg-slate-900">नियमित शिक्षक</option>
-              <option value="प्रधान शिक्षक" class="bg-slate-900">प्रधान शिक्षक</option>
-              <option value="विद्यालय अध्यापक" class="bg-slate-900">विद्यालय अध्यापक</option>
-              <option value="विशिष्ट शिक्षक" class="bg-slate-900">विशिष्ट शिक्षक</option>
-            </select>
-          </label>
-          <label class="flex items-center gap-1.5 bg-slate-900 px-2 py-1 rounded-lg border border-slate-700">
-            <span class="text-slate-300 shrink-0">संख्या:</span>
-            <input id="teacherCountInput" type="number" min="1" max="100" value="1" class="w-12 bg-transparent text-emerald-300 font-bold text-center focus:outline-none" />
-          </label>
-          <button id="addTeacherBtn" type="button" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white text-xs font-semibold transition shadow">
-            + शिक्षक जोड़ें
-          </button>
-        </div>
-
         <div class="flex flex-wrap items-center gap-3 sm:gap-4">
           <span class="text-slate-400 font-medium">ऑटो गणना:</span>
           <label class="flex items-center gap-1.5 cursor-pointer">
@@ -357,7 +354,7 @@
           </label>
         </div>
 
-        <div class="hidden lg:flex items-center gap-3 font-mono">
+        <div class="flex items-center gap-3 font-mono">
           <span id="statusBadge" class="text-emerald-400">Saved in LocalStorage</span>
           <span id="pageCountBadge" class="px-2 py-0.5 rounded bg-slate-700 text-amber-300">Pages: 1</span>
           <span id="teacherCountBadge" class="px-2 py-0.5 rounded bg-slate-700 text-sky-300">Teachers: 0</span>
@@ -366,10 +363,8 @@
     </div>
   </header>
 
-  <!-- Toast Notification -->
   <div id="toast" class="no-print fixed bottom-4 right-4 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-medium shadow-2xl border border-slate-700"></div>
 
-  <!-- Main Responsive A4 Landscape Sheets Container -->
   <main id="sheetsContainer" class="py-4 sm:py-6 px-2 sm:px-4">
     <div id="sheetViewport" class="sheet-viewport"></div>
   </main>
@@ -378,115 +373,94 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'vaishali_prapatra_2_v2';
+      const STORAGE_KEY = 'vaishali_prapatra_2_v3';
       const ROWS_PER_PAGE = 7;
-      const SHEET_WIDTH_PX = 1122.5; // ~297mm at 96dpi
+      const SHEET_WIDTH_PX = 1122.5;
       const SHIKSHAK_TYPES = [
         'नियमित शिक्षक',
         'प्रधान शिक्षक',
         'विद्यालय अध्यापक',
         'विशिष्ट शिक्षक'
       ];
-      const NUMERIC_FIELDS = [
-        'basicPay',
-        'medical',
-        'gliGis',
-        'profTax',
-        'incomeTax',
-        'otherRecovery'
-      ];
-      const HINDI_MONTHS = [
+      const MONTHS_HI = [
         'जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून',
         'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'
       ];
 
-      function getCurrentMonthValue() {
+      const getCurrentMonthValue = () => {
         const now = new Date();
         return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
-      }
+      };
 
-      function formatMonthHindi(ym) {
+      const formatMonthHindi = (ym) => {
         if (!ym) return '';
-        const [year, month] = ym.split('-');
-        const idx = parseInt(month, 10) - 1;
-        return `${HINDI_MONTHS[idx] || month} ${year}`;
-      }
+        const [y, m] = ym.split('-');
+        return `${MONTHS_HI[parseInt(m, 10) - 1] || m} ${y}`;
+      };
 
-      function parseNum(val) {
-        const cleaned = String(val ?? '').replace(/,/g, '').trim();
-        const n = Number(cleaned);
+      const parseNum = (val) => {
+        const n = Number(String(val ?? '').replace(/,/g, '').trim());
         return Number.isFinite(n) ? n : 0;
-      }
+      };
 
-      function escapeHtml(str) {
-        return String(str ?? '')
-          .replace(/&/g, '&amp;')
-          .replace(/"/g, '&quot;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;');
-      }
+      const formatINR = (val) => Math.round(parseNum(val)).toLocaleString('en-IN');
 
-      function formatINR(val) {
-        return Math.round(parseNum(val)).toLocaleString('en-IN');
-      }
+      const escapeHtml = (str) => String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
 
-      function createEmptyTeacher(type) {
-        return {
-          id: `t_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-          type: SHIKSHAK_TYPES.includes(type) ? type : state.shikshakPrakar,
-          block: state.commonBlock || '',
-          name: '',
-          pranOrGpf: '',
-          school: state.commonSchool || '',
-          basicPay: 0,
-          daOverride: null,
-          hraOverride: null,
-          medical: 0,
-          npsOverride: null,
-          gliGis: 0,
-          profTax: 0,
-          incomeTax: 0,
-          otherRecovery: 0
-        };
-      }
+      const createDefaultState = () => ({
+        month: getCurrentMonthValue(),
+        daRate: 53,
+        hraRate: 4,
+        autoDa: true,
+        autoHra: true,
+        autoNps: true,
+        shikshakPrakar: 'नियमित शिक्षक',
+        commonBlock: '',
+        commonSchool: '',
+        teachers: []
+      });
 
-      function createDefaultState() {
-        return {
-          month: getCurrentMonthValue(),
-          daRate: 53,
-          hraRate: 4,
-          commonBlock: '',
-          commonSchool: '',
-          autoDa: true,
-          autoHra: true,
-          autoNps: true,
-          shikshakPrakar: 'नियमित शिक्षक',
-          teachers: []
-        };
-      }
+      const createEmptyTeacher = (type) => ({
+        id: 't_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+        type: SHIKSHAK_TYPES.includes(type) ? type : state.shikshakPrakar,
+        block: state.commonBlock || '',
+        name: '',
+        pranOrGpf: '',
+        school: state.commonSchool || '',
+        basicPay: 0,
+        daOverride: null,
+        hraOverride: null,
+        medical: 0,
+        npsOverride: null,
+        gliGis: 0,
+        profTax: 0,
+        incomeTax: 0,
+        otherRecovery: 0
+      });
 
-      function normalizeOverride(val) {
-        return val === null || val === undefined || val === '' ? null : parseNum(val);
-      }
+      const normalizeOverride = (v) =>
+        v === null || v === undefined || v === '' ? null : parseNum(v);
 
       function normalizeState(parsed) {
-        const fallback = createDefaultState();
-        if (!parsed || typeof parsed !== 'object') return fallback;
+        const def = createDefaultState();
+        if (!parsed || typeof parsed !== 'object') return def;
 
-        const defaultType = SHIKSHAK_TYPES.includes(parsed.shikshakPrakar)
+        const fallbackType = SHIKSHAK_TYPES.includes(parsed.shikshakPrakar)
           ? parsed.shikshakPrakar
-          : 'नियमित शिक्षक';
-        const commonBlock = String(parsed.commonBlock ?? '');
-        const commonSchool = String(parsed.commonSchool ?? '');
+          : def.shikshakPrakar;
 
         const teachers = Array.isArray(parsed.teachers)
           ? parsed.teachers.map((t) => ({
-              id: t.id || `t_${Math.random().toString(36).slice(2, 9)}`,
-              type: SHIKSHAK_TYPES.includes(t.type) ? t.type : defaultType,
-              block: String(t.block ?? commonBlock),
+              id: t.id || ('t_' + Math.random().toString(36).slice(2, 9)),
+              type: SHIKSHAK_TYPES.includes(t.type) ? t.type : fallbackType,
+              block: String(t.block ?? parsed.commonBlock ?? ''),
               name: String(t.name ?? ''),
               pranOrGpf: String(t.pranOrGpf ?? ''),
-              school: String(t.school ?? commonSchool),
+              school: String(t.school ?? parsed.commonSchool ?? ''),
               basicPay: parseNum(t.basicPay),
               daOverride: normalizeOverride(t.daOverride),
               hraOverride: normalizeOverride(t.hraOverride),
@@ -500,15 +474,15 @@
           : [];
 
         return {
-          month: parsed.month || getCurrentMonthValue(),
-          daRate: Number.isFinite(Number(parsed.daRate)) ? Number(parsed.daRate) : 53,
-          hraRate: Number.isFinite(Number(parsed.hraRate)) ? Number(parsed.hraRate) : 4,
-          commonBlock: commonBlock || (teachers[0]?.block ?? ''),
-          commonSchool: commonSchool || (teachers[0]?.school ?? ''),
+          month: parsed.month || def.month,
+          daRate: Number.isFinite(Number(parsed.daRate)) ? Number(parsed.daRate) : def.daRate,
+          hraRate: Number.isFinite(Number(parsed.hraRate)) ? Number(parsed.hraRate) : def.hraRate,
           autoDa: parsed.autoDa !== undefined ? Boolean(parsed.autoDa) : true,
           autoHra: parsed.autoHra !== undefined ? Boolean(parsed.autoHra) : true,
           autoNps: parsed.autoNps !== undefined ? Boolean(parsed.autoNps) : true,
-          shikshakPrakar: defaultType,
+          shikshakPrakar: fallbackType,
+          commonBlock: String(parsed.commonBlock ?? ''),
+          commonSchool: String(parsed.commonSchool ?? ''),
           teachers
         };
       }
@@ -524,15 +498,14 @@
       }
 
       let state = loadState();
-      let toastTimer = null;
 
       function showToast(msg) {
         const el = document.getElementById('toast');
         if (!el) return;
         el.textContent = msg;
         el.classList.remove('hidden');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => el.classList.add('hidden'), 2200);
       }
 
       function saveState(msg) {
@@ -540,12 +513,8 @@
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
           const badge = document.getElementById('statusBadge');
           if (badge) {
-            const timeStr = new Date().toLocaleTimeString('en-IN', {
-              hour: '2-digit',
-              minute: '2-digit',
-              second: '2-digit'
-            });
-            badge.textContent = `Saved (${timeStr})`;
+            const t = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            badge.textContent = `Saved (${t})`;
           }
           if (msg) showToast(msg);
         } catch (err) {
@@ -564,42 +533,29 @@
           : parseNum(t.hraOverride);
         const medical = parseNum(t.medical);
         const grossTotal = basic + da + hra + medical;
-
         const nps = (state.autoNps && t.npsOverride === null)
           ? Math.round(((basic + da) * 10) / 100)
           : parseNum(t.npsOverride);
-        const gli = parseNum(t.gliGis);
-        const profTax = parseNum(t.profTax);
-        const incTax = parseNum(t.incomeTax);
-        const otherRec = parseNum(t.otherRecovery);
-        const totalDeduction = nps + gli + profTax + incTax + otherRec;
-        const netPayable = Math.round(grossTotal - totalDeduction);
-
-        return { basic, da, hra, medical, grossTotal, nps, gli, profTax, incTax, otherRec, totalDeduction, netPayable };
-      }
-      function renderPrakarLine(activeType) {
-        return SHIKSHAK_TYPES.map((type) => {
-          const isActive = type === activeType;
-          return `<span class="${isActive ? 'font-bold' : 'strike-type'}">${type}</span>`;
-        }).join('/');
+        const totalDeduction = nps + parseNum(t.gliGis) + parseNum(t.profTax) + parseNum(t.incomeTax) + parseNum(t.otherRecovery);
+        return { basic, da, hra, medical, grossTotal, nps, totalDeduction, netPayable: Math.round(grossTotal - totalDeduction) };
       }
 
-      function renderEditableCell(teacherId, field, value, extraClass = '', isNumeric = false) {
-        const inputMode = isNumeric ? ' inputmode="decimal"' : '';
-        return `
-          <td>
-            <div class="cell-mid-wrap">
-              <textarea rows="1"${inputMode} class="editable-cell ${extraClass}" data-id="${teacherId}" data-field="${field}">${escapeHtml(value)}</textarea>
-            </div>
-          </td>
-        `;
+      const renderPrakarLine = (activeType) =>
+        SHIKSHAK_TYPES.map((type) =>
+          `<span class="${type === activeType ? 'font-bold' : 'strike-type'}">${type}</span>`
+        ).join('/');
+
+      function buildEditableTd(teacher, field, value, extraClass = '', isNumeric = false) {
+        const inputMode = isNumeric ? 'inputmode="decimal"' : '';
+        const classes = ['editable-cell', isNumeric ? 'num-input' : 'text-upper-cell', extraClass].filter(Boolean).join(' ');
+        return `<td><div class="cell-center-wrap"><textarea rows="1" ${inputMode} class="${classes}" data-id="${teacher.id}" data-field="${field}">${escapeHtml(value)}</textarea></div></td>`;
       }
 
-      function buildPageHeader(tbodyId, activeType, pageIndexInType, totalPagesInType) {
+      function buildPageHeader(pageIndex, pageWithinType, totalPagesForType, activeType) {
         const monthLabel = formatMonthHindi(state.month);
-        // Show page number ONLY when this single teacher type spans more than 1 page (>7 teachers)
-        const rightMeta = totalPagesInType > 1
-          ? `माह: ${monthLabel} &nbsp;|&nbsp; पृष्ठ ${pageIndexInType + 1}/${totalPagesInType}`
+        // Only show page number when this specific teacher type has more than 7 teachers (>1 page)
+        const rightMeta = totalPagesForType > 1
+          ? `माह: ${monthLabel} &nbsp;|&nbsp; पृष्ठ ${pageWithinType + 1}/${totalPagesForType}`
           : `माह: ${monthLabel}`;
 
         return `
@@ -624,22 +580,10 @@
 
             <table class="bill-table" style="border-top:none;">
               <colgroup>
-                <col style="width:3.8%;">
-                <col style="width:6.8%;">
-                <col style="width:13.8%;">
-                <col style="width:9.8%;">
-                <col style="width:11.6%;">
-                <col style="width:5.4%;">
-                <col style="width:5.4%;">
-                <col style="width:5.0%;">
-                <col style="width:4.8%;">
-                <col style="width:5.3%;">
-                <col style="width:5.9%;">
-                <col style="width:4.1%;">
-                <col style="width:5.0%;">
-                <col style="width:3.9%;">
-                <col style="width:5.2%;">
-                <col style="width:4.4%;">
+                <col style="width:3.8%;"><col style="width:6.8%;"><col style="width:13.8%;"><col style="width:9.8%;">
+                <col style="width:11.6%;"><col style="width:5.4%;"><col style="width:5.4%;"><col style="width:5.0%;">
+                <col style="width:4.8%;"><col style="width:5.3%;"><col style="width:5.9%;"><col style="width:4.1%;">
+                <col style="width:5.0%;"><col style="width:3.9%;"><col style="width:5.2%;"><col style="width:4.4%;">
                 <col style="width:4.6%;">
               </colgroup>
               <thead>
@@ -666,7 +610,7 @@
                   <th>OTHER<br><span class="recovery-sub-header">RECOVERY</span></th>
                 </tr>
               </thead>
-              <tbody id="${tbodyId}"></tbody>
+              <tbody id="tbody-page-${pageIndex}"></tbody>
             </table>
           </div>
         `;
@@ -690,9 +634,8 @@
         el.style.height = `${el.scrollHeight}px`;
       }
 
-      function autoResizeAllTextareas() {
+      const autoResizeAllTextareas = () =>
         document.querySelectorAll('.editable-cell').forEach(autoResizeTextarea);
-      }
 
       function applyResponsiveScale() {
         const container = document.getElementById('sheetsContainer');
@@ -703,99 +646,88 @@
           const page = wrap.querySelector('.a4-landscape-page');
           if (!page) return;
           page.style.transform = `scale(${scale})`;
-          const pageHeight = page.offsetHeight || 793.7;
-          wrap.style.height = `${Math.ceil(pageHeight * scale)}px`;
+          wrap.style.height = `${Math.ceil((page.offsetHeight || 793.7) * scale)}px`;
         });
       }
 
-      function renderRow(teacher, globalIndex) {
-        const tr = document.createElement('tr');
-
-        if (!teacher) {
-          tr.innerHTML = `<td style="color:#94a3b8;">${globalIndex + 1}</td>` + '<td></td>'.repeat(16);
-          return tr;
-        }
-
-        const c = computeRow(teacher);
-        const daClass = state.autoDa && teacher.daOverride === null ? 'text-slate-700' : 'text-blue-700 font-semibold';
-        const hraClass = state.autoHra && teacher.hraOverride === null ? 'text-slate-700' : 'text-blue-700 font-semibold';
-        const npsClass = state.autoNps && teacher.npsOverride === null ? 'text-slate-700' : 'text-blue-700 font-semibold';
-
-        tr.innerHTML = [
-          `<td class="font-semibold">${globalIndex + 1}</td>`,
-          renderEditableCell(teacher.id, 'block', teacher.block, 'text-upper-cell'),
-          renderEditableCell(teacher.id, 'name', teacher.name, 'text-upper-cell'),
-          renderEditableCell(teacher.id, 'pranOrGpf', teacher.pranOrGpf, 'text-upper-cell'),
-          renderEditableCell(teacher.id, 'school', teacher.school, 'text-upper-cell'),
-          renderEditableCell(teacher.id, 'basicPay', teacher.basicPay || '', 'num-input', true),
-          renderEditableCell(teacher.id, 'da', c.da || '', `num-input ${daClass}`, true),
-          renderEditableCell(teacher.id, 'hra', c.hra || '', `num-input ${hraClass}`, true),
-          renderEditableCell(teacher.id, 'medical', teacher.medical || '', 'num-input', true),
-          `<td class="computed-cell font-semibold">${c.grossTotal ? formatINR(c.grossTotal) : ''}</td>`,
-          renderEditableCell(teacher.id, 'nps', c.nps || '', `num-input ${npsClass}`, true),
-          renderEditableCell(teacher.id, 'gliGis', teacher.gliGis || '', 'num-input', true),
-          renderEditableCell(teacher.id, 'profTax', teacher.profTax || '', 'num-input', true),
-          renderEditableCell(teacher.id, 'incomeTax', teacher.incomeTax || '', 'num-input', true),
-          renderEditableCell(teacher.id, 'otherRecovery', teacher.otherRecovery || '', 'num-input', true),
-          `<td class="computed-cell font-semibold">${c.totalDeduction ? formatINR(c.totalDeduction) : ''}</td>`,
-          `<td class="computed-cell font-bold">${c.netPayable ? formatINR(c.netPayable) : ''}</td>`
-        ].join('');
-
-        return tr;
+      function getPageGroups() {
+        const groups = SHIKSHAK_TYPES
+          .map((type) => ({ type, teachers: state.teachers.filter((t) => t.type === type) }))
+          .filter((g) => g.teachers.length > 0);
+        return groups.length > 0 ? groups : [{ type: state.shikshakPrakar, teachers: [] }];
       }
 
       function renderAll() {
         document.getElementById('billingMonth').value = state.month;
         document.getElementById('daRate').value = state.daRate;
         document.getElementById('hraRate').value = state.hraRate;
+        document.getElementById('shikshakPrakar').value = state.shikshakPrakar;
         document.getElementById('commonBlock').value = state.commonBlock;
         document.getElementById('commonSchool').value = state.commonSchool;
-        document.getElementById('shikshakPrakar').value = state.shikshakPrakar;
         document.getElementById('autoDaToggle').checked = state.autoDa;
         document.getElementById('autoHraToggle').checked = state.autoHra;
         document.getElementById('autoNpsToggle').checked = state.autoNps;
 
-        // Group teachers by type; each type starts on its own separate page(s)
-        const groups = [];
-        SHIKSHAK_TYPES.forEach((type) => {
-          const list = state.teachers.filter((t) => t.type === type);
-          if (list.length > 0) {
-            groups.push({ type, list });
-          }
-        });
-
-        // Show one blank page for the selected type if no teachers exist yet
-        if (groups.length === 0) {
-          groups.push({ type: state.shikshakPrakar, list: [] });
-        }
-
         const viewport = document.getElementById('sheetViewport');
         viewport.innerHTML = '';
 
+        const groups = getPageGroups();
         let totalPages = 0;
 
-        groups.forEach((group, gIdx) => {
-          const pagesInGroup = Math.max(1, Math.ceil(group.list.length / ROWS_PER_PAGE));
+        groups.forEach((group) => {
+          const pagesForType = Math.max(1, Math.ceil(group.teachers.length / ROWS_PER_PAGE));
 
-          for (let p = 0; p < pagesInGroup; p++) {
-            const tbodyId = `tbody-group-${gIdx}-page-${p}`;
+          for (let p = 0; p < pagesForType; p++) {
+            const pageIndex = totalPages++;
             const wrap = document.createElement('div');
             wrap.className = 'sheet-scale-wrap';
 
             const pageEl = document.createElement('section');
             pageEl.className = 'a4-landscape-page';
-            pageEl.innerHTML = buildPageHeader(tbodyId, group.type, p, pagesInGroup);
+            pageEl.innerHTML = buildPageHeader(pageIndex, p, pagesForType, group.type);
 
-            const tbody = pageEl.querySelector(`#${tbodyId}`);
+            const tbody = pageEl.querySelector(`#tbody-page-${pageIndex}`);
+
             for (let r = 0; r < ROWS_PER_PAGE; r++) {
-              const indexInGroup = p * ROWS_PER_PAGE + r;
-              tbody.appendChild(renderRow(group.list[indexInGroup] || null, indexInGroup));
+              const typeRowIndex = p * ROWS_PER_PAGE + r;
+              const teacher = group.teachers[typeRowIndex] || null;
+              const tr = document.createElement('tr');
+
+              if (teacher) {
+                const c = computeRow(teacher);
+                const daCls = state.autoDa && teacher.daOverride === null ? 'text-slate-700' : 'text-blue-700 font-semibold';
+                const hraCls = state.autoHra && teacher.hraOverride === null ? 'text-slate-700' : 'text-blue-700 font-semibold';
+                const npsCls = state.autoNps && teacher.npsOverride === null ? 'text-slate-700' : 'text-blue-700 font-semibold';
+
+                tr.innerHTML = [
+                  `<td style="text-align:center; font-weight:600;">${typeRowIndex + 1}</td>`,
+                  buildEditableTd(teacher, 'block', teacher.block),
+                  buildEditableTd(teacher, 'name', teacher.name),
+                  buildEditableTd(teacher, 'pranOrGpf', teacher.pranOrGpf),
+                  buildEditableTd(teacher, 'school', teacher.school),
+                  buildEditableTd(teacher, 'basicPay', teacher.basicPay || '', '', true),
+                  buildEditableTd(teacher, 'da', c.da || '', daCls, true),
+                  buildEditableTd(teacher, 'hra', c.hra || '', hraCls, true),
+                  buildEditableTd(teacher, 'medical', teacher.medical || '', '', true),
+                  `<td class="computed-cell font-semibold">${c.grossTotal ? formatINR(c.grossTotal) : ''}</td>`,
+                  buildEditableTd(teacher, 'nps', c.nps || '', npsCls, true),
+                  buildEditableTd(teacher, 'gliGis', teacher.gliGis || '', '', true),
+                  buildEditableTd(teacher, 'profTax', teacher.profTax || '', '', true),
+                  buildEditableTd(teacher, 'incomeTax', teacher.incomeTax || '', '', true),
+                  buildEditableTd(teacher, 'otherRecovery', teacher.otherRecovery || '', '', true),
+                  `<td class="computed-cell font-semibold">${c.totalDeduction ? formatINR(c.totalDeduction) : ''}</td>`,
+                  `<td class="computed-cell font-bold">${c.netPayable ? formatINR(c.netPayable) : ''}</td>`
+                ].join('');
+              } else {
+                tr.innerHTML = `<td style="text-align:center; color:#94a3b8;">${typeRowIndex + 1}</td>${'<td></td>'.repeat(16)}`;
+              }
+              tbody.appendChild(tr);
             }
 
             const noteDiv = document.createElement('div');
             noteDiv.className = 'note-box';
             noteDiv.innerHTML = `
-              <span style="display:block; text-indent:0;">नोट:-प्रमाणित किया जाता है कि विपत्र में अंकित सभी शिक्षक नियमित रूप से विद्यालय में उपस्थित रहे है, वैसे ही शिक्षकों का ही विपत्र भुगतान हेतु समर्पित किया जा रहा है, इसमें किसी भी प्रकार की</span>
+              <span style="display:block;">नोट:-प्रमाणित किया जाता है कि विपत्र में अंकित सभी शिक्षक नियमित रूप से विद्यालय में उपस्थित रहे है, वैसे ही शिक्षकों का ही विपत्र भुगतान हेतु समर्पित किया जा रहा है, इसमें किसी भी प्रकार की</span>
               <span style="display:block; padding-left:34px;">त्रुटि होती है तो इसकी सारी जवाबदेही मेरी होगी।</span>
             `;
             pageEl.appendChild(noteDiv);
@@ -806,16 +738,11 @@
 
             wrap.appendChild(pageEl);
             viewport.appendChild(wrap);
-            totalPages++;
           }
         });
 
         document.getElementById('pageCountBadge').textContent = `Pages: ${totalPages}`;
         document.getElementById('teacherCountBadge').textContent = `Teachers: ${state.teachers.length}`;
-        const pageBadgeMobile = document.getElementById('pageCountBadgeMobile');
-        const teacherBadgeMobile = document.getElementById('teacherCountBadgeMobile');
-        if (pageBadgeMobile) pageBadgeMobile.textContent = `P: ${totalPages}`;
-        if (teacherBadgeMobile) teacherBadgeMobile.textContent = `T: ${state.teachers.length}`;
 
         autoResizeAllTextareas();
         applyResponsiveScale();
@@ -826,11 +753,10 @@
         const rowEl = document.querySelector(`.editable-cell[data-id="${teacher.id}"]`)?.closest('tr');
         if (!rowEl) return;
 
-        const fieldMap = { da: c.da, hra: c.hra, nps: c.nps };
-        Object.entries(fieldMap).forEach(([field, val]) => {
-          const input = rowEl.querySelector(`[data-field="${field}"]`);
+        ['da', 'hra', 'nps'].forEach((key) => {
+          const input = rowEl.querySelector(`[data-field="${key}"]`);
           if (input && document.activeElement !== input) {
-            input.value = val || '';
+            input.value = c[key] || '';
             autoResizeTextarea(input);
           }
         });
@@ -843,11 +769,9 @@
         applyResponsiveScale();
       }
 
-      function syncAllComputedRows() {
-        state.teachers.forEach(syncRowComputedCells);
-      }
+      const syncAllComputedRows = () => state.teachers.forEach(syncRowComputedCells);
 
-      // Cursor-safe delegated input handler with auto-expanding vertically centered cells
+      // Delegated cell input handler
       document.getElementById('sheetViewport').addEventListener('input', (e) => {
         const target = e.target;
         if (!target.classList.contains('editable-cell')) return;
@@ -856,24 +780,17 @@
         if (!teacher) return;
 
         const field = target.dataset.field;
-        const raw = target.value.trim();
-
-        if (field === 'da') {
-          teacher.daOverride = raw === '' ? null : parseNum(raw);
-        } else if (field === 'hra') {
-          teacher.hraOverride = raw === '' ? null : parseNum(raw);
-        } else if (field === 'nps') {
-          teacher.npsOverride = raw === '' ? null : parseNum(raw);
-        } else if (NUMERIC_FIELDS.includes(field)) {
-          teacher[field] = raw === '' ? 0 : parseNum(raw);
+        if (field === 'da' || field === 'hra' || field === 'nps') {
+          teacher[`${field}Override`] = target.value.trim() === '' ? null : parseNum(target.value);
+        } else if (['basicPay', 'medical', 'gliGis', 'profTax', 'incomeTax', 'otherRecovery'].includes(field)) {
+          teacher[field] = target.value.trim() === '' ? 0 : parseNum(target.value);
         } else {
-          const { selectionStart, selectionEnd } = target;
+          const start = target.selectionStart;
+          const end = target.selectionEnd;
           const upper = target.value.toUpperCase();
           if (target.value !== upper) {
             target.value = upper;
-            if (selectionStart !== null && selectionEnd !== null) {
-              target.setSelectionRange(selectionStart, selectionEnd);
-            }
+            if (start !== null && end !== null) target.setSelectionRange(start, end);
           }
           teacher[field] = upper;
         }
@@ -883,7 +800,28 @@
         syncRowComputedCells(teacher);
       });
 
-      // Control Panel Listeners
+      // Reusable common field binder (Block & School)
+      function bindCommonField(inputId, field) {
+        document.getElementById(inputId).addEventListener('input', (e) => {
+          const val = e.target.value.toUpperCase();
+          state[field === 'block' ? 'commonBlock' : 'commonSchool'] = val;
+          state.teachers.forEach((t) => {
+            t[field] = val;
+            const el = document.querySelector(`.editable-cell[data-id="${t.id}"][data-field="${field}"]`);
+            if (el) {
+              el.value = val;
+              autoResizeTextarea(el);
+            }
+          });
+          saveState();
+          applyResponsiveScale();
+        });
+      }
+
+      bindCommonField('commonBlock', 'block');
+      bindCommonField('commonSchool', 'school');
+
+      // Top bar controls
       document.getElementById('billingMonth').addEventListener('change', (e) => {
         state.month = e.target.value || getCurrentMonthValue();
         saveState('Month updated');
@@ -902,61 +840,29 @@
         syncAllComputedRows();
       });
 
-      document.getElementById('commonBlock').addEventListener('input', (e) => {
-        const val = e.target.value.toUpperCase();
-        state.commonBlock = val;
-        state.teachers.forEach((t) => {
-          t.block = val;
-          const el = document.querySelector(`.editable-cell[data-id="${t.id}"][data-field="block"]`);
-          if (el) {
-            el.value = val;
-            autoResizeTextarea(el);
-          }
-        });
-        saveState();
-        applyResponsiveScale();
-      });
-
-      document.getElementById('commonSchool').addEventListener('input', (e) => {
-        const val = e.target.value.toUpperCase();
-        state.commonSchool = val;
-        state.teachers.forEach((t) => {
-          t.school = val;
-          const el = document.querySelector(`.editable-cell[data-id="${t.id}"][data-field="school"]`);
-          if (el) {
-            el.value = val;
-            autoResizeTextarea(el);
-          }
-        });
-        saveState();
-        applyResponsiveScale();
-      });
-
       document.getElementById('shikshakPrakar').addEventListener('change', (e) => {
         state.shikshakPrakar = e.target.value;
-        saveState('शिक्षक प्रकार अपडेट हुआ');
-        renderAll();
+        saveState('शिक्षक प्रकार चुना गया');
+        if (state.teachers.length === 0) renderAll();
       });
 
       ['autoDa', 'autoHra', 'autoNps'].forEach((key) => {
         document.getElementById(`${key}Toggle`).addEventListener('change', (e) => {
           state[key] = e.target.checked;
-          const label = key.replace('auto', '').toUpperCase();
-          saveState(`${label} ${state[key] ? 'Auto enabled' : 'Manual mode'}`);
+          saveState(`${key.replace('auto', '').toUpperCase()} ${e.target.checked ? 'Auto' : 'Manual'}`);
           renderAll();
         });
       });
 
       document.getElementById('addTeacherBtn').addEventListener('click', () => {
-        const countInput = document.getElementById('teacherCountInput');
-        const count = Math.min(100, Math.max(1, parseInt(countInput.value, 10) || 1));
+        const count = Math.min(100, Math.max(1, parseInt(document.getElementById('teacherCountInput').value, 10) || 1));
         const selectedType = state.shikshakPrakar;
         let firstCreated = null;
 
         for (let i = 0; i < count; i++) {
           const teacher = createEmptyTeacher(selectedType);
-          if (!firstCreated) firstCreated = teacher;
           state.teachers.push(teacher);
+          if (!firstCreated) firstCreated = teacher;
         }
 
         saveState(`${selectedType}: ${count} शिक्षक जोड़े गए`);
